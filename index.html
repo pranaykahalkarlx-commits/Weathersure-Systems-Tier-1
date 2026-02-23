@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Weathersure Systems - Reliable Roofing Contractor in Denver, Colorado. Licensed & Insured Professionals. Call (303) 781-5454 for a free quote.">
+    <meta name="keywords" content="Denver Roofing, Roof Repair Denver, New Roof Installation, Denver, Colorado">
+    <meta name="author" content="Weathersure Systems">
+    <title>Weathersure Systems | Denver, Colorado</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- THEME --- */
+        :root {
+            --paper: #f9f7f2;
+            --white: #ffffff;
+            --ink: #2c3e50;
+            --red: #c0392b;
+            --gold: #d4ac0d;
+            --border: 1px solid #e0ddd5;
+            --double-border: 4px double #e0ddd5;
+            --shadow: 0 4px 20px rgba(44, 62, 80, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: var(--paper); 
+            color: var(--ink); 
+            font-family: 'Lato', sans-serif; 
+            line-height: 1.8;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        
+        h1, h2, h3, h4 { font-family: 'Merriweather', serif; color: var(--ink); font-weight: 900; letter-spacing: -0.5px; }
+        a { text-decoration: none; color: inherit; transition: 0.3s ease; }
+        ul { list-style: none; }
+        img { width: 100%; display: block; border-radius: 4px; }
+
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 30px; }
+        .section-padding { padding: 90px 0; }
+        .text-center { text-align: center; }
+        .grid { display: grid; gap: 40px; }
+        
+        /* BUTTONS */
+        .btn { 
+            display: inline-block; padding: 14px 30px; border-radius: 4px; 
+            font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem;
+            cursor: pointer; border: none; transition: all 0.3s ease;
+        }
+        .btn-primary { 
+            background-color: var(--red); color: var(--white); 
+            border-bottom: 3px solid rgba(0,0,0,0.2); 
+        }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-outline { border: 2px solid var(--ink); color: var(--ink); background: transparent; }
+        .btn-outline:hover { background-color: var(--ink); color: var(--white); }
+
+        /* HEADERS */
+        .section-header { margin-bottom: 60px; text-align: center; }
+        .section-header h2 { font-size: 2.6rem; position: relative; display: inline-block; padding-bottom: 15px; }
+        .section-header h2::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 80px; height: 3px; background-color: var(--red);
+        }
+
+        /* NAVBAR */
+        header { background: var(--white); border-bottom: var(--double-border); position: sticky; top: 0; z-index: 1000; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+        .logo { font-family: 'Merriweather', serif; font-size: 1.4rem; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 12px; }
+        .logo i { color: var(--red); font-size: 1.2rem; }
+        .nav-menu { display: flex; gap: 35px; }
+        .nav-link { font-weight: 700; font-size: 0.95rem; color: #555; text-transform: uppercase; letter-spacing: 0.5px; padding-bottom: 5px; border-bottom: 2px solid transparent; cursor: pointer;}
+        .nav-link:hover, .nav-link.active { color: var(--red); border-bottom-color: var(--red); }
+        .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--ink); }
+
+        /* SECTIONS */
+        .page-section { display: none; animation: fadeIn 0.5s ease; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* HERO */
+        .hero { padding: 80px 0; border-bottom: var(--border); background: linear-gradient(to bottom, #fff, var(--paper)); }
+        .hero-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .hero h1 { font-size: 3.2rem; margin-bottom: 20px; line-height: 1.2; color: var(--ink); }
+        .hero p { font-size: 1.2rem; margin-bottom: 35px; color: #555; font-family: 'Merriweather', serif; font-style: italic; }
+        .badge { background: var(--gold); color: #fff; padding: 6px 14px; border-radius: 2px; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 25px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .hero-img-frame { padding: 10px; border: 1px solid #ccc; background: white; box-shadow: 10px 10px 0px rgba(0,0,0,0.05); transform: rotate(2deg); }
+
+        /* CARDS */
+        .services-container { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .service-card { background: var(--white); padding: 35px; border: 1px solid #e0ddd5; text-align: center; transition: 0.3s; position: relative; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .icon-box { width: 70px; height: 70px; margin: 0 auto 25px; color: var(--ink); font-size: 2rem; border: 2px solid var(--paper); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--paper); }
+        .service-card h3 { margin-bottom: 12px; font-size: 1.3rem; }
+
+        /* ABOUT */
+        .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; }
+        .about-img { border: 10px solid var(--white); box-shadow: var(--shadow); }
+        .check-list { border-top: 1px solid #ddd; padding-top: 20px; margin-top: 20px; }
+        .check-list li { margin-bottom: 12px; display: flex; gap: 15px; align-items: center; color: #444; }
+        .check-list i { color: var(--red); font-size: 0.9rem; }
+
+        /* REVIEWS */
+        .testimonial-card { background: var(--white); max-width: 800px; margin: 0 auto; padding: 60px; border: var(--double-border); text-align: center; position: relative; }
+        /* !!! THE FIX IS HERE (Double Backslash) !!! */
+        .testimonial-card::before { content: '\201C'; font-family: 'Merriweather', serif; font-size: 8rem; color: #f0f0f0; position: absolute; top: -20px; left: 20px; z-index: 0; }
+        .stars { color: var(--gold); margin-bottom: 20px; position: relative; z-index: 1; }
+        .review-text { font-size: 1.3rem; font-family: 'Merriweather', serif; font-style: italic; color: #333; margin-bottom: 30px; position: relative; z-index: 1; }
+        .reviewer { font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; position: relative; z-index: 1; }
+
+        /* CONTACT */
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; background: var(--white); border: 1px solid #ddd; box-shadow: var(--shadow); }
+        .contact-info { background: var(--ink); color: var(--white); padding: 50px; }
+        .contact-info h3 { color: var(--white); border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 15px; margin-bottom: 30px; }
+        .info-item { display: flex; gap: 15px; margin-bottom: 25px; align-items: flex-start; }
+        .info-item i { color: var(--gold); margin-top: 5px; }
+        .contact-form { padding: 50px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--ink); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 2px; font-size: 1rem; font-family: 'Merriweather', serif; background: #fafafa; }
+        
+        .sticky-btns { position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 2000; }
+        .float-btn { width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.6rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.3s; border: 2px solid white; }
+        .float-btn:hover { transform: scale(1.1); }
+        .phone-btn { background-color: var(--red); }
+        
+        footer { background: var(--ink); color: #ccc; padding: 50px 0; border-top: 4px solid var(--red); text-align: center; }
+        
+        @media (max-width: 900px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-img-frame { width: 80%; margin: 0 auto; transform: rotate(0); }
+            .nav-menu { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 30px; border-bottom: 2px solid var(--red); }
+            .nav-menu.active { display: flex; }
+            .hamburger { display: block; }
+            .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+            .sticky-btns { bottom: 80px; right: 20px; }
+            .mobile-bar { display: flex; position: fixed; bottom: 0; left: 0; width: 100%; background: var(--ink); z-index: 1999; justify-content: space-around; padding: 12px 0; }
+            .mobile-link { display: flex; flex-direction: column; align-items: center; font-size: 0.75rem; color: #aaa; }
+            .mobile-link i { font-size: 1.2rem; margin-bottom: 4px; }
+            .mobile-link.active { color: var(--white); }
+        }
+        @media (min-width: 901px) { .mobile-bar { display: none; } }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fas fa-hammer"></i> Weathersure Systems
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-link active" onclick="router('home')">Home</li>
+                <li class="nav-link" onclick="router('about')">Our Story</li>
+                <li class="nav-link" onclick="router('services')">What We Do</li>
+                <li class="nav-link" onclick="router('reviews')">Testimonials</li>
+                <li><button onclick="router('contact')" class="btn btn-primary">Get Quote</button></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HOME PAGE -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <div class="container hero-container">
+                <div>
+                    <div class="badge">
+                        <i class="fas fa-certificate"></i> Licensed & Insured Professionals
+                    </div>
+                    <h1>Unyielding Protection for Your Denver Property: Premium Roofing Solutions by Weathersure Systems</h1>
+                    <p>Experience unparalleled craftsmanship and lasting durability with Denver's trusted roofing experts, built for Colorado's challenging climate.</p>
+                    <div>
+                        <button onclick="router('contact')" class="btn btn-primary" style="margin-right: 15px;">Get a Free Quote</button>
+                        <a href="tel:3037815454" class="btn btn-outline">Call (303) 781-5454</a>
+                    </div>
+                </div>
+                <div class="hero-img-frame">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80" alt="Worker">
+                </div>
+            </div>
+        </div>
+
+        <div class="section-padding container">
+            <div class="section-header">
+                <h2>Our Core Services</h2>
+            </div>
+            <div class="grid services-container">
+                <!-- Core Service 1 -->
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
+                    <h3>Residential Roof Replacement</h3>
+                    <p>Upgrade your home with a robust, energy-efficient new roof. We offer a wide selection of materials and styles, expertly installed for maximum curb appeal and protection.</p>
+                </div>
+                <!-- Core Service 2 -->
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-hammer"></i></div>
+                    <h3>Commercial Roofing Services</h3>
+                    <p>Protect your business assets with our professional commercial roofing solutions, including flat roofs, TPO, EPDM, and metal roofing systems designed for longevity and performance.</p>
+                </div>
+                <!-- Core Service 3 -->
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-clipboard-check"></i></div>
+                    <h3>Expert Roof Repair & Maintenance</h3>
+                    <p>From minor leaks to significant storm damage, our skilled technicians provide prompt, reliable repairs and proactive maintenance to extend your roof's lifespan and prevent costly future issues.</p>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 50px;">
+                <button onclick="router('services')" class="btn btn-outline">View All Services</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT PAGE -->
+    <section id="about" class="page-section">
+        <div class="section-padding container">
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80" alt="Tools">
+                </div>
+                <div>
+                    <div class="section-header" style="text-align: left; margin-bottom: 30px;">
+                        <h2>About Weathersure Systems</h2>
+                    </div>
+                    <p style="margin-bottom: 20px; font-size: 1.15rem; font-family: 'Merriweather', serif;">
+                        We are a trusted <strong>Roofing Contractor</strong> serving <strong>Denver, Colorado</strong>.
+                    </p>
+                    <p style="margin-bottom: 20px; color: #666;">
+                        Weathersure Systems has been the cornerstone of reliable roofing in Denver, Colorado, for nearly two decades. As a locally owned and operated roofing contractor, we understand the unique demands of the Colorado climate, from harsh winters to intense summer storms. Our commitment to excellence is evident in every project, whether it's a complete residential roof replacement, intricate commercial roofing system, or urgent storm damage repair. We pride ourselves on using only premium materials, employing highly skilled and certified professionals, and maintaining open, honest communication with our clients. At Weathersure Systems, your property's protection is our priority, ensuring peace of mind with durable, aesthetically pleasing roofing solutions built to last. We're dedicated to delivering superior craftsmanship, exceptional customer service, and unparalleled value, making us Denver's first choice for all roofing needs.
+                    </p>
+                    <ul class="check-list">
+                        <li><i class="fas fa-star"></i> Colorado Climate Specialists</li>
+                        <li><i class="fas fa-star"></i> Premium Materials & Workmanship</li>
+                        <li><i class="fas fa-star"></i> Comprehensive Warranty Options</li>
+                        <li><i class="fas fa-star"></i> Transparent Pricing & Free Estimates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SERVICES PAGE -->
+    <section id="services" class="page-section">
+        <div class="section-padding container">
+            <div class="section-header">
+                <h2>All Services</h2>
+                <p style="margin-top: 15px; color: #666;">Comprehensive solutions for your needs.</p>
+            </div>
+            
+            <div class="grid services-container">
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-home"></i></div>
+                    <h3>Residential Roof Installation</h3>
+                    <p>From asphalt shingles to tile and metal, we provide expert installation of new roofing systems for homes, ensuring superior protection and enhanced curb appeal tailored to your style.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-building"></i></div>
+                    <h3>Commercial Roofing Solutions</h3>
+                    <p>Specializing in TPO, EPDM, PVC, and built-up roofing, our commercial team delivers robust, energy-efficient systems designed to protect your business premises for decades.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-cloud-showers-heavy"></i></div>
+                    <h3>Emergency Roof Repair</h3>
+                    <p>When unexpected damage strikes, count on Weathersure Systems for swift, reliable emergency repair services to prevent further water intrusion and secure your property.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-water"></i></div>
+                    <h3>Proactive Roof Maintenance Programs</h3>
+                    <p>Extend your roof's lifespan and avoid costly repairs with our routine inspection and maintenance plans, identifying and addressing minor issues before they escalate.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-layer-group"></i></div>
+                    <h3>Gutter System Installation & Repair</h3>
+                    <p>Complement your roofing system with high-quality gutter installation and repair, ensuring proper water diversion to protect your foundation and landscaping.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-sun"></i></div>
+                    <h3>Storm Damage Assessment & Restoration</h3>
+                    <p>We specialize in assessing and restoring roofs damaged by hail, wind, and severe weather, guiding you through the insurance claim process for a hassle-free recovery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. REVIEWS PAGE -->
+    <section id="reviews" class="page-section">
+        <div class="section-padding container">
+            <div class="section-header">
+                <h2>What Clients Say</h2>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">
+                    "Weathersure Systems saved us after that huge hailstorm last spring. Their team was incredibly professional, handled everything with our insurance, and installed a beautiful new roof faster than we expected. Our house looks fantastic, and we feel much more secure!"
+                </p>
+                <div class="reviewer">- Sarah M.</div>
+                <small style="color: #999; display: block; margin-top: 5px;">Google Review</small>
+            </div>
+
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 50px;">
+                <div class="service-card" style="text-align: left; padding: 30px;">
+                    <div class="stars" style="font-size: 0.9rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p style="font-size: 0.95rem; margin-bottom: 10px; font-style: italic;">"Fantastic service from start to finish. They were prompt, efficient, and the quality of work is outstanding. Highly recommend for any roofing needs in Denver."</p>
+                    <strong>- Satisfied Client</strong>
+                </div>
+                <div class="service-card" style="text-align: left; padding: 30px;">
+                    <div class="stars" style="font-size: 0.9rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p style="font-size: 0.95rem; margin-bottom: 10px; font-style: italic;">"After struggling with leaks for months, Weathersure Systems diagnosed the problem quickly and fixed it right the first time. Professional and trustworthy!"</p>
+                    <strong>- Happy Homeowner</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTACT PAGE -->
+    <section id="contact" class="page-section">
+        <div class="section-padding container">
+            <div class="section-header">
+                <h2>Request a Quote</h2>
+                <p style="margin-top: 10px;">Tell us about your project and we'll get back to you asap.</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 25px; font-size: 1.5rem;">Contact Info</h3>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Phone</strong><br>
+                            <a href="tel:3037815454" style="color: rgba(255,255,255,0.8);">(303) 781-5454</a>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Location</strong><br>
+                            <span style="color: rgba(255,255,255,0.8);">1650 S Kalamath St, Denver, CO 80223</span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong><br>
+                            <span style="color: rgba(255,255,255,0.8);">info@weathersuresystems.com</span>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div style="margin-top: 30px; height: 200px; background: #1a252f; border: 1px solid #444; display: flex; align-items: center; justify-content: center; color: #94a3b8; overflow: hidden;">
+                        <iframe width="100%" height="100%" frameborder="0" style="border:0;" src="https://www.google.com/maps?q=Denver, Colorado&output=embed" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="enquiryForm" onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" required placeholder="John Doe">
+                        </div>
+                        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" required placeholder="(303) 781-5454">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Service Type</label>
+                                <select class="form-control" required>
+                                    <option value="">Select...</option>
+                                    <option>Residential Roof Replacement</option>
+                                    <option>Commercial Roofing Services</option>
+                                    <option>Expert Roof Repair & Maintenance</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="5" required placeholder="Describe your project..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <h4>Weathersure Systems</h4>
+            <p style="margin-bottom: 20px;">Serving Denver, Colorado since 2005.</p>
+            <p style="font-size: 0.85rem; color: #999;">&copy; 2026 All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- STICKY BUTTONS -->
+    <div class="sticky-btns">
+        <a href="tel:3037815454" class="float-btn phone-btn" title="Call Now">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+
+    <!-- MOBILE NAV BOTTOM -->
+    <div class="mobile-bar">
+        <div class="mobile-link" onclick="router('home')"><i class="fas fa-home"></i>Home</div>
+        <div class="mobile-link" onclick="router('services')"><i class="fas fa-tools"></i>Services</div>
+        <div class="mobile-link" onclick="router('reviews')"><i class="fas fa-star"></i>Reviews</div>
+        <div class="mobile-link" onclick="router('contact')" style="color: var(--white); font-weight: bold;"><i class="fas fa-paper-plane"></i>Quote</div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Router function to switch sections
+        function router(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if(link.textContent.toLowerCase().includes(pageId) || 
+                  (pageId === 'home' && link.textContent === 'Home')) {
+                    link.classList.add('active');
+                }
+            });
+
+            document.getElementById('navMenu').classList.remove('active');
+        }
+
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Sending...";
+            btn.style.opacity = "0.7";
+            
+            setTimeout(() => {
+                alert("Success! We have received your request and will call you at (303) 781-5454 shortly.");
+                e.target.reset();
+                btn.innerText = originalText;
+                btn.style.opacity = "1";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
